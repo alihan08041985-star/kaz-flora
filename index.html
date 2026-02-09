@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora Kazakhstan Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="tutorial-overlay" class="overlay">
+    <div class="tutorial-card">
+        <h2 id="tut-title">Қош келдіңіз!</h2>
+        <p id="tut-text">Қазақстанның сирек флорасын зерттеп, өсіріп көріңіз. Әр өсімдікке ерекше күтім керек!</p>
+        <button onclick="closeTutorial()" id="tut-btn">Бастау</button>
+    </div>
+</div>
+
+<header>
+    <h1 id="main-title">Қазақстан Флорасы</h1>
+    <div class="lang-switch">
+        <button onclick="changeLang('kz')">KZ</button>
+        <button onclick="changeLang('en')">EN</button>
+    </div>
+</header>
+
+<div id="search-container" class="search-box">
+    <input type="text" id="search-input" oninput="searchPlant()" placeholder="Өсімдік атын жаз...">
+</div>
+
+<section id="my-garden" class="garden-section">
+    <h2 id="garden-title">Менің бағым (0)</h2>
+    <div id="garden-list" class="garden-flex"></div>
+</section>
+
+<div id="plant-grid"></div>
+
+<div id="grow-room" class="hidden">
+    <div class="room-header">
+        <button id="back-btn" onclick="closeRoom()">← Артқа</button>
+        <h2 id="current-name">Атауы</h2>
+    </div>
+    
+    <div class="emoji-display" id="plant-emoji">🌱</div>
+    <p id="status-msg"></p>
+
+    <div class="stats-container">
+        <div class="stat-item">
+            <label id="lbl-hp">❤️ Денсаулық</label>
+            <div class="progress-bar"><div id="health-fill" class="fill"></div></div>
+        </div>
+        <div class="stat-item">
+            <label id="lbl-water">💧 Ылғалдылық</label>
+            <div class="progress-bar"><div id="moisture-fill" class="fill"></div></div>
+        </div>
+        <div class="stat-item">
+            <label id="lbl-grow">🌳 Өсу деңгейі</label>
+            <div class="progress-bar"><div id="growth-fill" class="fill"></div></div>
+        </div>
+    </div>
+
+    <div class="water-panel">
+        <p><span id="label-bottle">🧴 Су:</span> <span id="water-vol-text">0.5 Л</span></p>
+        <button class="refill-btn" id="refill-btn" onclick="refillBottle()">🔄 Толтыру</button>
+    </div>
+
+    <div class="actions">
+        <button class="action-btn water" id="water-btn" onclick="doAction('water')">Су құю</button>
+        <button class="action-btn sun" id="sun-btn" onclick="doAction('sun')">Күн көзі</button>
+    </div>
+</div>
+
+<footer>
+    <p id="source-text">Дереккөздер: Қазақстанның Қызыл кітабы, "Флора Казахстана" көптомдығы.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
